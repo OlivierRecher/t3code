@@ -34,6 +34,7 @@ export interface ModelTotals {
   readonly records: number;
   readonly unpricedRecords: number;
   readonly unpricedTokens: number;
+  readonly speedCost: SpeedCost;
   readonly costShare: number;
   readonly tokenShare: number;
 }
@@ -391,6 +392,7 @@ export function mergeUsage(
       records: number;
       unpricedRecords: number;
       unpricedTokens: number;
+      speedCost: { fast: number; ultrafast: number; premium: number };
     }
   >();
   const dailyAccumulator = new Map<
@@ -485,6 +487,7 @@ export function mergeUsage(
         records: 0,
         unpricedRecords: 0,
         unpricedTokens: 0,
+        speedCost: { fast: 0, ultrafast: 0, premium: 0 },
       };
       model.costUsd += bucket.costUsd;
       model.totalTokens += tokens;
@@ -497,6 +500,9 @@ export function mergeUsage(
       };
       model.records += bucket.records;
       model.unpricedRecords += bucket.unpricedRecords;
+      model.speedCost.fast += bucket.fastCostUsd ?? 0;
+      model.speedCost.ultrafast += bucket.ultrafastCostUsd ?? 0;
+      model.speedCost.premium += bucket.speedPremiumUsd ?? 0;
       if (bucket.unpricedTokens !== undefined) {
         model.unpricedTokens += bucket.unpricedTokens;
       } else if (bucket.records > 0) {
@@ -563,6 +569,10 @@ export function mergeUsage(
       records: totals.records,
       unpricedRecords: totals.unpricedRecords,
       unpricedTokens: totals.unpricedTokens,
+      speedCost: {
+        ...totals.speedCost,
+        standard: Math.max(0, totals.costUsd - totals.speedCost.fast - totals.speedCost.ultrafast),
+      },
       costShare: costUsd === 0 ? 0 : totals.costUsd / costUsd,
       tokenShare: totalTokens === 0 ? 0 : totals.totalTokens / totalTokens,
     }))

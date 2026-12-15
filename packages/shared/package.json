@@ -488,6 +488,10 @@
       "types": "./src/usageFormat.ts",
       "import": "./src/usageFormat.ts"
     },
+    "./usageFootprint": {
+      "types": "./src/usageFootprint.ts",
+      "import": "./src/usageFootprint.ts"
+    },
     "./usageLimits": {
       "types": "./src/usageLimits.ts",
       "import": "./src/usageLimits.ts"

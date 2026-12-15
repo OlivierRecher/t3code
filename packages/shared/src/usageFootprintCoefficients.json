@@ -1,0 +1,71 @@
+{
+  "version": "2026-12-15",
+  "about": "Coefficients utilisés par le calcul. low = côté moindre impact, high = côté impact fort (intervalle ~5–95 %). Justification et sources de chaque valeur : METHODOLOGY.md et research/coefficients.json.",
+  "params": {
+    "e_out": {
+      "haiku": { "low": 1e-5, "central": 4.5e-5, "high": 2.25e-4 },
+      "sonnet": { "low": 4.5e-5, "central": 1.35e-4, "high": 6.75e-4 },
+      "opus": { "low": 1e-4, "central": 3e-4, "high": 1.5e-3 },
+      "fable": { "low": 1.7e-4, "central": 5e-4, "high": 2.5e-3 }
+    },
+    "l_ref": {
+      "haiku": { "low": 60000, "central": 20000, "high": 5000 },
+      "sonnet": { "low": 150000, "central": 50000, "high": 10000 },
+      "opus": { "low": 150000, "central": 50000, "high": 10000 },
+      "fable": { "low": 150000, "central": 50000, "high": 10000 }
+    },
+    "w_in": { "low": 0.1, "central": 0.25, "high": 0.5 },
+    "w_cr": { "low": 0.001, "central": 0.005, "high": 0.02 },
+    "speed_fast": { "low": 1.3, "central": 2, "high": 4 },
+    "overhead": { "low": 1.3, "central": 1.57, "high": 2 },
+    "pue": { "low": 1.09, "central": 1.12, "high": 1.2 },
+    "grid_g_per_kwh": { "low": 270, "central": 340, "high": 420 },
+    "embodied_g_per_kwh": { "low": 20, "central": 40, "high": 80 },
+    "wue_onsite_l_per_kwh": { "low": 0.12, "central": 0.5, "high": 1.15 },
+    "water_offsite_l_per_kwh": { "low": 1.5, "central": 4.5, "high": 5.1 },
+    "web_search_wh": { "low": 0.1, "central": 0.3, "high": 1 }
+  },
+  "units": {
+    "e_out": "Wh par token de sortie, accélérateurs seuls, contexte court, vitesse standard",
+    "l_ref": "tokens de contexte auxquels le coût par token double",
+    "w_in": "énergie d'un token d'entrée non caché ou écrit en cache, relative à un token de sortie",
+    "w_cr": "énergie d'un token lu en cache, relative à un token de sortie (hors terme de contexte)",
+    "speed_fast": "multiplicateur du mode rapide",
+    "overhead": "énergie serveur / énergie accélérateurs (CPU, mémoire, machines en réserve), hors PUE",
+    "pue": "énergie du site / énergie serveur",
+    "grid_g_per_kwh": "gCO2e par kWh, méthode « location-based », data centers américains",
+    "embodied_g_per_kwh": "gCO2e de fabrication du matériel, amortie, par kWh du site",
+    "wue_onsite_l_per_kwh": "litres d'eau consommés sur site par kWh serveur",
+    "water_offsite_l_per_kwh": "litres d'eau consommés pour produire 1 kWh d'électricité",
+    "web_search_wh": "Wh par recherche web côté moteur"
+  },
+  "training_multiplier": {
+    "low": 0.05,
+    "central": 0.5,
+    "high": 1.3,
+    "note": "Entraînement amorti, en multiple du CO2e d'inférence. Exclu du calcul ; mentionné à part."
+  },
+  "comparisons": {
+    "car_g_per_km": 142,
+    "devices_w": {
+      "led": 8,
+      "laptop": 30,
+      "tv": 100,
+      "microwave": 1000,
+      "kettle": 2000,
+      "oven": 2500
+    },
+    "washing_cycle_wh": 700,
+    "phone_charge_wh": 18,
+    "glass_l": 0.25,
+    "bottle_l": 1.5,
+    "shower_l": 60,
+    "sources": {
+      "car_g_per_km": "https://impactco2.fr/outils/transport/voiturethermique (ADEME 2025 : 111 g carburant + 31,7 g fabrication)",
+      "devices_w": "ordres de grandeur de puissance nominale (ADEME pour four et télé, EDF pour bouilloire) ; LED, portable : estimations",
+      "washing_cycle_wh": "étiquette énergie UE, programmes éco 40-60 (estimation)",
+      "phone_charge_wh": "batterie 13-19 Wh + ~15 % de pertes de charge (estimation)",
+      "shower_l": "pommeau standard 12 L/min × 5 min (ADEME : 35 L avec pommeau économe)"
+    }
+  }
+}

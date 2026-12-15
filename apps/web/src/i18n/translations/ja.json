@@ -22382,5 +22382,31 @@
   "020d18c320e5dd3f": "下へ移動",
   "f706aecb14cff5d5": ["入力: ", ["tokens"], ", ", ["cached"], " キャッシュ済み"],
   "4dfea773d58f15a8": ["入力: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["出力: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["出力: ", ["tokens"]],
+  "4c7b1dd053dfe639": "Environmental footprint details",
+  "21721e92142388fd": [
+    "5–95% range: ",
+    ["co2eRange"],
+    " CO₂e, ",
+    ["energyRange"],
+    ", ",
+    ["waterRange"],
+    " water"
+  ],
+  "05cb563cf2f6598f": ["As much CO₂e as driving ", ["distance"], " in an average car"],
+  "a778d7c3fbe98d18": [
+    "Claude ≈",
+    " ",
+    { "t": "span", "i": 1, "c": [{ "i": 2, "v": "v" }, " CO₂e"] },
+    " ",
+    "· ",
+    { "i": 3, "v": "v" },
+    " · ",
+    { "i": 4, "v": "v" },
+    " water"
+  ],
+  "b3917e30772f4429": "Estimated footprint of Claude models only",
+  "0962594e71f1021a": "How is this estimated?",
+  "68eb4ed3992d68a6": ["≈ ", ["co2e"], " CO₂e"],
+  "8436e188d375a7c1": "CO₂e"
 }

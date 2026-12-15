@@ -14,6 +14,7 @@ import {
   DialogPopup,
   DialogTitle,
 } from "../ui/dialog";
+import { formatModelCo2e } from "./UsageFootprint";
 import { UsageProviderChart, type UsageChartMetric } from "./UsageProviderChart";
 import { UsageShareBar } from "./UsageShareBar";
 import {
@@ -60,6 +61,7 @@ export function UsageModelDialog({
   const costUnknown = isModelCostUnknown(model);
   const hitRate = cacheHitRate(model);
   const perMillion = costPerMillionTokens(model);
+  const co2e = formatModelCo2e(model, locale);
   const stats = [
     { label: gt`Cost`, value: costUnknown ? gt`Unpriced` : formatUsd(model.costUsd, locale) },
     { label: gt`Tokens`, value: formatTokens(model.totalTokens, locale) },
@@ -91,6 +93,7 @@ export function UsageModelDialog({
             {costUnknown
               ? ""
               : ` · ${gt`${{ share: formatPercent(model.costShare, undefined, locale) }} of cost`}`}
+            {co2e === null ? "" : ` · ${gt`≈ ${{ co2e }} CO₂e`}`}
           </DialogDescription>
         </DialogHeader>
         <DialogPanel>
